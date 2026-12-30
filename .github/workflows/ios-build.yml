@@ -7,14 +7,9 @@ on:
         description: "Select the macOS runner for this build"
         required: true
         type: choice
-        default: macos-15
+        default: macos-26
         options:
-          - macos-15
-          - macos-15-intel
           - macos-26
-          - macos-26-intel
-          - macos-27-intel
-          - xcode-27
   push:
     branches:
       - master
@@ -29,7 +24,7 @@ permissions:
 jobs:
   build-ios:
     name: Build Non-Jailbroken IPA
-    runs-on: ${{ github.event_name == 'workflow_dispatch' && inputs.runner || 'macos-15' }}
+    runs-on: ${{ github.event_name == 'workflow_dispatch' && inputs.runner || 'macos-26' }}
     timeout-minutes: 90
 
     steps:
